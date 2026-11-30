@@ -5,13 +5,24 @@ RFP Analysis Agent の作成ハンズオンを実施するために、事前準�
 ## 前提条件
 
 このハンズオンを実施するためには、以下が必要です。
-1. Microsoft 365 Copilot を利用できるライセンス
+1. Microsoft 365 Copilot ライセンス  
+   Agent Builder 自体は Microsoft 365 Copilot Chat でも利用できますが、利用できるナレッジや機能はライセンスによって異なります。本ハンズオンは Microsoft 365 Copilot ライセンスがある前提で記載しています。
 2. Microsoft 365 Copilot を利用できる職場アカウント
+3. テナントで以下が許可されていること（不明な場合は管理者に確認してください）
+   - Agent Builder の利用
+   - Copilot での Web 検索（「Copilot で Web 検索を許可する」ポリシー）
+   - エージェントの共有（共有の演習を行う場合）
+
+> [!NOTE]
+>
+> Agent Builder は PC のブラウザー（Microsoft 365 Copilot アプリ）および Teams のデスクトップ版・Web 版で利用できます。モバイル版では利用できません。
 
 ## Microsoft 365 Copilot にアクセスする
-1. [Microsoft 365 Copilot](https://m365.cloud.microsoft/) にアクセスします。
+1. [Microsoft 365 Copilot](https://m365.cloud.microsoft/) にアクセスします。  
+   Copilot アプリのホーム画面（copilot.cloud.microsoft）に移動します。
 2. 職場または学校アカウントでサインインします。
 3. Microsoft 365 Copilot が利用できることを確認します。
+4. 左側のナビゲーションで [エージェント] を選択し、メニューに [新しいエージェント] が表示されることを確認します。
 
 ## ハンズオンで使用するファイルを準備する
 
@@ -32,3 +43,7 @@ RFP Analysis Agent の作成ハンズオンを実施するために、事前準�
    - 官公庁版 RFP を使用する場合は、[**官公庁版_顧客ヒアリングメモ.docx**](../assets/官公庁版_顧客ヒアリングメモ.docx) をダウンロードします。
 
 このハンズオンで使用する RFP および顧客ヒアリングメモは架空のサンプルです。実在する企業、団体、案件とは関係ありません。
+
+> [!NOTE]
+>
+> デバイスからエージェントにアップロードできるファイルは最大 20 個です。PDF と Word は 1 ファイル 512 MB まで、Excel は 30 MB までです。パスワード保護されたファイルや、一部の秘密度ラベル（ユーザー定義のアクセス許可、二重キー暗号化など）が付いたファイルは使用できません。
