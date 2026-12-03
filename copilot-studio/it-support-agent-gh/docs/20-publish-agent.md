@@ -4,19 +4,19 @@
 
 > [!IMPORTANT]
 >
-> GitHub Copilot harness で動作するエージェントは、使用量に基づく請求が行われ、Copilot クレジットを消費します。
+> Microsoft Copilot harness で動作するエージェントは、使用量に基づく請求が行われ、Copilot クレジットを消費します。
 
-1. エージェント デザイナーのツールバーの [Publish] の横にある ⌄ をクリックします。
+1. エージェント デザイナーのツールバーの [公開] をクリックします。
 
-2. [Publish agent] ダイアログで [Teams + Microsoft 365] を選択し、[Make agent available in Microsoft 365 Copilot] にチェックを入れます。
+2. [公開] ダイアログで[チャネルの追加]をクリックし、 [Teams + Microsoft 365] を選択し、[Microsoft 365 Copilot と Microsoft Teams にチェックが入った状態で[チャネルを追加]をクリックします。
 
-3. [Save and publish] をクリックします。
+3. [エージェントの公開] をクリックします。
 
-4. [See agent in Microsoft 365] をクリックします。
+4. [エージェントは正常に公開されました]のポップアップで、[Teams + Microsoft 365 で表示] をクリックします。
 
 5. エージェントの追加ダイアログで [追加] をクリックします。
 
-6. エージェントが追加されたら、質問を入力してテストします。
+6. [正常に追加されました]と表示されたら、[開く]をクリックし、IT Support Agent へ移動し、質問を入力してテストします。
 
 > [!NOTE]
 >

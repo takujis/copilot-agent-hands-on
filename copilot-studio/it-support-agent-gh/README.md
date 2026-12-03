@@ -1,4 +1,4 @@
-# IT サポート エージェント (Github copilot harness)
+# IT サポート エージェント (Microsoft Copilot harness)
 
 ## 概要
 
@@ -14,9 +14,9 @@
 
 > [!IMPORTANT]
 >
-> 本ハンズオンでは、GitHub Copilot harness で動作するエージェントを作成します。
+> 本ハンズオンでは、Microsoft Copilot harness で動作するエージェントを作成します。
 >
-> GitHub Copilot harness で動作するエージェントは、使用量に基づく請求が行われ、Copilot クレジットを消費します。
+> Microsoft Copilot harness で動作するエージェントは、使用量に基づく請求が行われ、Copilot クレジットを消費します。
 >
 > これは、エージェントの構築、テスト、評価、および実行に適用されます。
 
