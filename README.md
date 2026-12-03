@@ -9,8 +9,8 @@ Agent Builder および Copilot Studio でエージェントの作成方法を�
 
 
 ## Copilot Studio
-### Github Copilot harness
-Copilot Studio で GitHub Copilot harness を利用したエージェントの作成方法を学習します。
+### Microsoft Copilot harness
+Copilot Studio で Microsoft Copilot harness を利用したエージェントの作成方法を学習します。
 
 - 🖥️ [IT サポート エージェント](/copilot-studio/it-support-agent-gh/README.md)
   - 社内 IT に関する問い合わせに対応するエージェントを作成します。

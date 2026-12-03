@@ -10,11 +10,11 @@
 
 ## Device Replacement Request Flow を作成する
 
-1. Copilot Studio の左側のナビゲーションから \[Workflows\] を選択します。
+1. Copilot Studio の左側のナビゲーションから \[ワークフロー\] を選択します。
 
-2. [New workflow] をクリックします。
+2. [新しいワークフロー] をクリックします。
 
-   または、[New workflow] のドロップダウン メニューから [Workflow] (Uses credits) をクリックします。
+   または、[新しいワークフロー] のドロップダウン メニューから [Workflow] (Uses Copilot credits) をクリックします。
 
 3. Workflow の名前に以下を入力します。
 
@@ -24,11 +24,11 @@ Device Replacement Request Flow
 
 ### トリガーを設定する
 
-4. 既定では [Start] になっているトリガーノードを選択し、トリガー タイプを [When an agent calls the workflow] に変更します。
+4. 既定では [開始] になっているトリガーノードを選択し、トリガーの種類を [エージェントがフローを呼び出すタイミング] に変更します。
 
 5. 自動的に追加される [Respond to the agent] ノードを削除します。
 
-6. トリガー ノードで以下の Input を追加します。
+6. トリガー ノードで以下の 入力 を追加します。
 
 | 項目 | 値 |
 |------|------|
@@ -94,11 +94,11 @@ Device Replacement Request Flow
 
 ### [Human review] アクションを追加する
 
-[Parse JSON] アクションの次に新しいステップを追加し、[Human review] アクションを追加します。
+[Parse JSON] アクションの次に新しいステップを追加し、[Human Review] アクションを追加します。
 
-10. 新しいステップとして、[Human review] を検索して追加します。
+10. 新しいステップとして、[Human review（人間によるレビュー）] を検索して追加します。
 
-11. [Connection] から、[Create new connection] を選択し、接続を作成します。
+11. [接続] から、[Create new connection] を選択し、接続を作成します。
 
 12. [Human review] ノードに以下を設定します。
 
@@ -128,7 +128,7 @@ Device Replacement Request Flow
 
 `{requestType}`、`{deviceType}`、`{issueDescription}`、`{businessImpact}`、`{urgency}`、`{repairStatus}`、`{recommendedAction}` の箇所には、[Parse JSON] の出力から対応する動的コンテンツを挿入します。
 
-14. [Inputs] に以下を設定し、担当者が承認または却下を選択し、その理由を入力できるようにします。
+14. [入力] に以下を設定し、担当者が承認または却下を選択し、その理由を入力できるようにします。
 
 | 項目 | 型 | 内容 |
 |------|------|------|
@@ -137,23 +137,23 @@ Device Replacement Request Flow
 
 > [!NOTE]
 >
-> Dropdown を追加するには、右の [...] > [Add dropdown] をクリックします。
+> Dropdown を追加するには、右の [...] > [ドロップダウンを追加] をクリックします。
 >
 > `Approved` の Dropdown options として `Yes` と `No` を追加します。
 
 ### 条件 [If/Else] を追加する
 
-Human review の結果として取得される `Approved` の値に応じて処理を分岐するために、[Human review] アクションの次に新しいステップを追加し、条件 [If/Else] を追加します。
+Human review の結果として取得される `Approved` の値に応じて処理を分岐するために、[Human review] アクションの次に新しいステップを追加し、条件 [If/Else（もし/ならば）] を追加します。
 
-15. 新しいステップとして、[If/Else] を検索して追加します。
+15. 新しいステップとして、[If/Else（もし/ならば）] を検索して追加します。
 
-16. [Condition] の設定で、[Property] に Human review の出力に含まれる `Approved` を設定し、[Operator] に [Equals]、[Value] に `Yes` を入力して設定します。
+16. [もし/ならば] の設定で、[プロパティ] に Human review の出力に含まれる `Approved` を設定し、[演算子] に [次の値と等しい]、[値] に `Yes` を入力して設定します。
 
 ### 承認時と却下時の処理を設定する
 
-条件 [If/Else] の各分岐に、承認時および却下時に実行する処理を追加します。
+条件 [If/Else（もし/ならば）] の各分岐に、承認時および却下時に実行する処理を追加します。
 
-17. [If] の後のステップとして、承認後に実行する処理を追加します。[Office 365 Outlook] の [メールの送信] を設定します。
+17. [If（もし）] の後のステップとして、承認後に実行する処理を追加します。[Office 365 Outlook] の [メールの送信] を設定します。
 
 18. [メールの送信] アクションの [宛先] には、簡易な動作確認のため、ご自身のメールアドレスを設定します。
 
@@ -177,7 +177,7 @@ Human review の結果として取得される `Approved` の値に応じて処�
 
 `{deviceType}`、`{issueDescription}`、`{Reason}` の箇所には、[Parse JSON] および [Human review] の出力から対応する動的コンテンツを設定します。
 
-20. [Else] の後のステップとして、却下後に実行する処理を追加します。承認時と同じく [Office 365 Outlook] の [メールの送信] を設定します。
+20. [Else（それ以外）] の後のステップとして、却下後に実行する処理を追加します。承認時と同じく [Office 365 Outlook] の [メールの送信] を設定します。
 
 21. [メールの送信] アクションの [宛先] には、簡易な動作確認のため、ご自身のメールアドレスを設定します。
 
@@ -207,27 +207,27 @@ Human review の結果として取得される `Approved` の値に応じて処�
 >
 > メール通知の代わりに、Teams 通知、Dataverse への申請レコードの保存などを追加することもできます。
 
-### Workflow を保存して公開する
+### ワークフロー を保存して公開する
 
-23. Workflow を保存します。Workflow にエラーが表示されていないことを確認します。
+23. ワークフロー ワークフロー にエラーが表示されていないことを確認します。
 
-24. [Publish] をクリックして Device Replacement Request Flow を公開します。
+24. [公開] をクリックして Device Replacement Request Flow を公開します。
 
 > [!IMPORTANT]
 > 
-> Workflow を Agent から利用するためには、公開が必要です。公開していない Workflow は Tools として利用できません。
+> ワークフロー を エージェント から利用するためには、公開が必要です。公開していない ワークフロー は ツール として利用できません。
 
 ## Device Assistant に Device Replacement Request Flow を追加する
 
-1. [Device Assistant] を開き、[Build] タブを選択します。
+1. [Device Assistant] を開き、[作成] タブを選択します。
 
-2. コンポーネント パネルの [Tools] で [+] をクリックします。
+2. コンポーネント パネルの [ツール] で [+] をクリックします。
 
 3. 作成した [Device Replacement Request Flow] を検索して選択します。
 
-4. [Tools] に追加した [Device Replacement Request Flow] をクリックします。
+4. [ツール] に追加した [Device Replacement Request Flow] をクリックします。
 
-5. [Description] に以下を入力します。
+5. [AI の説明] に以下を入力します。
 
 ```text
 このワークフローは、ユーザーから故障または破損したデバイスの交換依頼を受けた場合に使用してください。
@@ -243,16 +243,16 @@ Human review の結果として取得される `Approved` の値に応じて処�
 
 > [!NOTE]
 > 
-> Tool の Description は、Agent がこの Workflow を呼び出すかどうかを判断する際の重要な情報になります。
+> ツール の AI の説明 は、エージェント がこの ワークフロー を呼び出すかどうかを判断する際の重要な情報になります。
 
 
-6. 左の [Inputs] タブで、入力 [deviceReplacementReq] が AI によって動的に設定される構成になっていることを確認します。
+6.  [入力] タブで、入力 [deviceReplacementReq] が AI によって動的に設定される構成になっていることを確認します。
 
-7. [Save] をクリックします。
+7. [保存] をクリックします。
 
-### Device Assistant の Instructions を更新する
+### Device Assistant の 指示 を更新する
 
-8. Device Assistant の [Instructions] に以下を追記します。
+8. Device Assistant の [指示] に以下を追記します。
 
 既存の「回答方針」セクションの末尾に、以下の内容を追加します。
 
@@ -299,13 +299,13 @@ Device Replacement Request Flow の実行に失敗した場合は、交換申請
 
 ### Device Assistant でテストする
 
-1. Device Assistant の \[Preview\] タブを選択します。
+1. Device Assistant の \[プレビュー\] タブを選択します。
 
 > [!NOTE]
 >
-> - エージェントの動きを確認するため、テストを実施する際は [End user preview] をオフにしてください。
+> - エージェントの動きを確認するため、テストを実施する際は [エンドユーザープレビュー] をオフにしてください。
 >
-> - 会話のコンテキストをリセットする場合は、[New chat] をクリックします。
+> - 会話のコンテキストをリセットする場合は、[新しいチャット] をクリックします。
 
 2. チャット入力欄に、以下のメッセージを入力して送信します。
 
@@ -324,7 +324,7 @@ Surface Laptop が起動しないため、交換を申請したいです。
 再起動とリセットを試しましたが改善しませんでした。
 ```
 
-4. エージェントが交換申請を実行します。エージェントと Workflow の動作を確認します。
+4. エージェントが交換申請を実行します。エージェントと ワークフロー の動作を確認します。
 
    また、送信された承認依頼メールに対して承認または却下を行い、その後の動作を確認します。
 
@@ -342,13 +342,17 @@ Surface Laptop が起動しないため、交換を申請したいです。
 
 このテストは、Device Assistant の動作確認と公開が完了した後に実施します。
 
-1. IT Support Agent の \[Preview\] タブを選択します。
+> [!NOTE]
+>
+> Device Assistant の公開直後は、公開内容の反映に時間がかかり、IT Support Agent からのテストで期待どおりに動作しない場合があります。その場合は、しばらく時間をおいてから再度テストしてください。
+
+1. IT Support Agent の \[プレビュー\] タブを選択します。
 
 > [!NOTE]
 >
-> - エージェントの動きを確認するため、テストを実施する際は [End user preview] をオフにしてください。
+> - エージェントの動きを確認するため、テストを実施する際は [エンドユーザープレビュー] をオフにしてください。
 >
-> - 会話のコンテキストをリセットする場合は、[New chat] をクリックします。
+> - 会話のコンテキストをリセットする場合は、[新しいチャット] をクリックします。
 
 2. チャット入力欄に、以下のメッセージを入力して送信します。
 
@@ -358,7 +362,7 @@ Surface Laptop が故障しました。交換を申請したいです。
 
 3. Device Assistant が不足している情報について質問した場合は、回答します。
 
-4. エージェントが交換申請を実行します。エージェントと Workflow の動作を確認します。
+4. エージェントが交換申請を実行します。エージェントと ワークフロー の動作を確認します。
 
    また、送信された承認依頼メールに対して承認または却下を行い、その後の動作を確認します。
 
